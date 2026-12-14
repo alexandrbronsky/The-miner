@@ -1,0 +1,2 @@
+# Project continuity instructions
+Read PROJECT_STATE.md and DECISIONS.md before modifying the game. Preserve existing approved assets and source files. Distinguish recovered approvals from proposed changes. Record new approved decisions and update the checkpoint after each completed milestone. Do not store credentials or personal information in this public repository. Do not assume missing rules or claim untested functionality. GitHub first; no Vercel for now.
