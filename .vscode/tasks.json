@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AI Agents: Check installation",
+      "type": "shell",
+      "command": "set -e; ROOT=\"$HOME/.local/share/ai-agent-stack\"; \"$ROOT/openclaw/node_modules/.bin/openclaw\" --version; \"$ROOT/venv/bin/python\" -c 'from mem0 import Memory; from langgraph.graph import StateGraph; print(\"Mem0 and LangGraph: OK\")'",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "AI Agents: Install",
+      "type": "shell",
+      "command": "bash ai-agents/install.sh",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "AI Agents: Configure OpenClaw",
+      "type": "shell",
+      "command": "\"$HOME/.local/share/ai-agent-stack/openclaw/node_modules/.bin/openclaw\" onboard",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    }
+  ]
+}
