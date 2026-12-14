@@ -6,7 +6,13 @@ mkdir -p "$ROOT"
 python3 -m venv "$ROOT/venv"
 "$ROOT/venv/bin/python" -m pip install --upgrade pip
 "$ROOT/venv/bin/python" -m pip install mem0ai langgraph langchain-openai langgraph-checkpoint-sqlite
-npm install --prefix "$ROOT/openclaw" --allow-scripts=openclaw openclaw@latest
+mkdir -p "$ROOT/openclaw"
+if [ ! -f "$ROOT/openclaw/package.json" ]; then
+  printf '%s\n' '{"private":true,"allowScripts":{"openclaw":true}}' > "$ROOT/openclaw/package.json"
+else
+  (cd "$ROOT/openclaw" && npm pkg set allowScripts.openclaw=true --json)
+fi
+(cd "$ROOT/openclaw" && npm install openclaw@latest)
 "$ROOT/openclaw/node_modules/.bin/openclaw" --version
 "$ROOT/venv/bin/python" -c 'from mem0 import Memory; from langgraph.graph import StateGraph; print("Mem0 and LangGraph imports: OK")'
 "$ROOT/venv/bin/python" -m pip freeze > "$ROOT/requirements-installed.txt"
