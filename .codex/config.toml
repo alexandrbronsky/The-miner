@@ -1,0 +1,12 @@
+[mcp_servers.playwright]
+command = "node"
+args = ["tools/game-dev/runtime/playwright/node_modules/@playwright/mcp/cli.js", "--headless", "--isolated", "--executable-path", "/usr/bin/chromium"]
+
+[mcp_servers.stake-engine-docs]
+command = "node"
+args = ["tools/game-dev/runtime/docs/mcp-server/dist/index.js"]
+
+[mcp_servers.buildersgate]
+command = "tools/game-dev/runtime/buildersgate/bin/python"
+args = ["-m", "bgate_mcp.server"]
+startup_timeout_sec = 60

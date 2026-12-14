@@ -1,5 +1,26 @@
-# THE MINER — developer toolkit
-This branch prepares a reference catalog and an original project skill, not installed ChatGPT plugins.
-Nine upstream repositories were reachable during initial review; XGENIA was not accessible and is listed separately. Licenses, dependency security and individual skill compatibility have not yet been fully reviewed.
-Run bash tools/game-dev/fetch-sources.sh in a separate development environment to fetch the nine sources for review. The script does not install dependencies or execute downloaded code. It stores files outside the public repository by default.
-Playwright MCP needs a supported MCP client and runtime. SDKs and standalone agent applications need their own setup. Do not merge into the game or run third-party installers without review. The project-specific skill is locally authored, not a copy of upstream skills.
+# Инструменты разработки THE MINER
+
+Пять навыков находятся в [каталоге Agent Skills](../../.agents/skills/). В каждом есть SKILL.md, у внешних навыков также сохранены поставляемые скрипты, справочники и лицензии. У двух навыков ReSkin Games лицензия MIT, у game-ui-ux и web-game-playtest — Apache-2.0 с NOTICE. Для исходного проектного навыка the-miner-development отдельная лицензия в ветке не указана.
+
+[Отчёт о проверках](REPORT.ru.md) · [Каталог источников](sources.json) · [Конфигурация Codex](../../.codex/config.toml)
+
+## Постоянное подключение MCP в Codex CLI
+
+Конфигурация проекта объявляет три локальных stdio-сервера. Для чистой облачной машины нужны Linux, Git, Node.js 22 или новее с npm, uv, Python 3.12 и Chromium по пути /usr/bin/chromium. Установку выполняйте из корня этой ветки с сетевым доступом к GitHub, npm и PyPI.
+
+```bash
+bash tools/game-dev/setup-mcp.sh
+python3 tools/game-dev/register-mcp.py
+codex mcp list
+codex
+```
+
+В проверенной сборке CLI одного проектного TOML оказалось недостаточно. Скрипт регистрации читает его и сохраняет три записи с абсолютными путями в профиле Codex текущего пользователя. Эти имена доступны также из других проектов. При переносе рабочей копии повторите регистрацию.
+
+Открывайте Codex из корня репозитория в доверенном проекте. Если Codex сообщает, что настройки проекта отключены, проверьте статус доверия к рабочей копии. В новой сессии список серверов доступен через /mcp. В новой облачной рабочей копии повторите установку зависимостей. Каталог runtime исключён из Git.
+
+- Playwright запускает отдельный headless Chromium с изолированным профилем.
+- Stake Engine Docs обслуживает локальный индекс документации. Сборка индекса входит в установку.
+- BuildersGate запускается как Python-модуль. Для вызовов, требующих проект BuildersGate, передавайте project_dir с путём к отдельно инициализированному проекту.
+
+SDK проверялись отдельно. Для загрузки их исходников и других материалов каталога используйте fetch-sources.sh. Версии и границы проведённых проверок указаны в отчёте.
