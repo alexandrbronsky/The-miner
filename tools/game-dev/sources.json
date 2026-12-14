@@ -1,0 +1,56 @@
+{
+  "sources": [
+    {
+      "id": "reskin-stake-skills",
+      "url": "https://github.com/ReSkin-Games/stake-engine-skills",
+      "mode": "reference-only until reviewed"
+    },
+    {
+      "id": "slot-production",
+      "url": "https://github.com/ducky-duke/Accelerating-Slot-Game-Production-with-AI-Agents",
+      "mode": "reference-only until reviewed"
+    },
+    {
+      "id": "buildersgate",
+      "url": "https://github.com/Thepizzapie/BuildersGate",
+      "mode": "reference-only until reviewed"
+    },
+    {
+      "id": "casino-developer-skills",
+      "url": "https://github.com/egorfedorov/Slot-Casino-Game-Developer-Skills-for-Stake-Engine",
+      "mode": "reference-only until reviewed"
+    },
+    {
+      "id": "berry-skills",
+      "url": "https://github.com/tiagoadjim/stake-engine-skills",
+      "mode": "reference-only until reviewed"
+    },
+    {
+      "id": "gamedev-skills",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "mode": "reference-only until reviewed"
+    },
+    {
+      "id": "playwright-mcp",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "mode": "reference-only until reviewed"
+    },
+    {
+      "id": "stake-web-sdk",
+      "url": "https://github.com/engineio/web-sdk",
+      "mode": "reference-only until reviewed"
+    },
+    {
+      "id": "stake-math-sdk",
+      "url": "https://github.com/engineio/math-sdk",
+      "mode": "reference-only until reviewed"
+    }
+  ],
+  "unverified": [
+    {
+      "id": "xgenia",
+      "url": "https://github.com/XgeniaORG/XGENIA",
+      "reason": "Source unavailable during review"
+    }
+  ]
+}
