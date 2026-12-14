@@ -9,3 +9,6 @@ Read PROJECT_STATE.md and DECISIONS.md before modifying the game. Preserve exist
 - Never put unapproved prototypes, exported private conversations, credentials or personal data into this public repository.
 - If context is missing, recover available evidence and state the gap rather than inventing details.
 - Use native ChatGPT project memory for conversation context; no external agent service or API is required for this workflow.
+
+## Owner's required workflow (2026-12-15)
+1. Propose design. 2. Show actual visual design preview (not only a wireframe or controls). 3. Wait for explicit approval. Do not proceed to next stage until approved. Preserve exact original background and approved layer dimensions. Do not regenerate existing assets. Record only verified transfers; never mark missing binaries as uploaded.

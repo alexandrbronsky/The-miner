@@ -12,3 +12,7 @@
 | 009 | Adaptive Performance | B |
 
 These names are recovered from prior conversation summaries; full technical details remain unverified. Bonus transition: approved composition, expressive Continue button, no extra symbols. Do not invent missing specifications.
+
+## Subsequent approvals
+- 010–014: see individual records in docs/decisions/.
+- 015 — Bonus Game Interface, A, all substages approved 2026-12-15. [Final decision](docs/decisions/015-bonus-game-interface.md). Asset publication pending; manifest recorded.
