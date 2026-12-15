@@ -28,3 +28,9 @@ Check browser demo and Continue interaction; identify original approved assets a
 - Original 015 archive recovered locally. Tested standalone stage 016 B UI passes desktop and mobile Chromium tests: 12 advances, result modal, Continue, reset, no JS errors. Original 015.5 layout retained; plaque only extracted from B design.
 - Build source at prototypes/016/build_016.py. Exact 015 and 016 HTML/images still pending transfer; no claim of complete publication. Root index.html unchanged. Static demonstration only, no production math or actual base-game transition.
 - Next: transfer original files into prototypes/015/ and prototypes/016/ and verify recorded hashes. Propose stage 017 only after owner review.
+
+## Asset transfer bridge
+- GitHub plugin already has Allow all actions. Local sandbox has no authenticated direct Git transport. Do not request personal tokens in chat.
+- Import workflow: .github/workflows/import-approved-assets.yml; importer: tools/import_approved_assets.py; instructions: imports/README.md. Exact per-stage SHA256SUMS.txt files are committed for 015 and 016.
+- Owner uploads prepared stage-numbered ZIP batches (<25 MiB each) to imports/ on main via browser; the workflow validates every file, imports complete batches only, creates IMPORT_RECEIPT.md, and removes inbox copies. Existing approved assets and root index.html must not be overwritten. For future approved stages, commit the checksum manifest first.
+- Local tests passed: incomplete archive remains pending, tampered asset rejected, complete batches restore all 19 approved files byte-for-byte. GitHub-hosted run has not yet been verified; awaits owner upload of 015-01.zip, 015-02.zip, 016-01.zip. Publication remains pending until receipts and repository files are verified.
