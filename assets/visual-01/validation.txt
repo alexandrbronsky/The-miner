@@ -1,0 +1,6 @@
+mine 1280 PNG max error per channel 1 outside changes 0
+mine 1920 PNG max error per channel 1 outside changes 0
+mine 3840 PNG max error per channel 1 outside changes 0
+main 1280 PNG max error per channel 1 outside changes 0
+main 1920 PNG max error per channel 1 outside changes 0
+main 3840 PNG max error per channel 1 outside changes 0

@@ -1,6 +1,9 @@
 # THE MINER — current checkpoint
 Updated 2026-12-15. Start every new chat here.
 
+## Visual quality checkpoint
+01 approved with the original title. See assets/visual-01 and APPROVED.md. The main screen is a static reference. Next review the independent 5×4 frame (02). Game integration 018.1 remains open.
+
 ## Current stage: 018.1 — unified visual demonstration
 Status: open, not approved. Owner authorized project management documentation, not new game changes. Use exact approved assets in GitHub; do not depend on old chat attachments. A prior 018.1 demo and preview were listed in ChatGPT Library but byte access failed; neither is present in the baseline repository. Rebuild only from verified originals if necessary, with no redesign.
 

@@ -12,3 +12,6 @@ Management documents authorized 2026-12-15. No approval of a new game build impl
 
 ## Symbol review
 The owner approved Scatter v3 and selected only Unique Wild take 2 from the long source. See [asset paths and validation](assets/symbols/README.md). Stage 018.1 remains open.
+
+## Visual quality 01 — approved
+Original lettering, main mockup and mine view at 720p, 1080p and 2160p. See [layers and source notes](assets/visual-01/README.md). PNG reassembly error at most 1/255 per channel. Separate alternative logo excluded.

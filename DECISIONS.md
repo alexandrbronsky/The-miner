@@ -24,3 +24,6 @@ The pending-transfer labels above are historical. Import receipts and repository
 
 ## Symbols — publication selection
 Use assets/symbols/scatter-v3.mp4 with one continuous opening and separate highlights. Only assets/symbols/unique-wild.mp4 (second take, long source) was selected for Unique Wild. Standardized special clips run for 3.5 seconds. Stage 012 PNGs and the two stage 014 mechanism PNGs match their decision hashes.
+
+## Visual quality 01
+Keep the original title and two distinct compositions. Use matching base and logo PNGs with layout.json coordinates. The reconstructed background behind each title and scaled derivatives are documented in assets/visual-01. Visual quality 02 covers the fixed 5×4 frame and requires separate review.

@@ -6,3 +6,5 @@
 - 018.1 candidate remains open. No runtime tests performed in this audit.
 
 - Restored verified 012 and 014 PNGs, added S01–S08 and Wild artwork and four standardized symbol animations. Recorded Scatter v3 and Unique Wild take 2.
+
+- Visual quality 01 approved. Added the original-title layers, source references, export checks and six resolution/scene combinations.
