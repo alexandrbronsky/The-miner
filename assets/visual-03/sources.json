@@ -1,0 +1,82 @@
+[
+  {
+    "file": "S01_pickaxe.png",
+    "crop": [
+      42,
+      194,
+      940,
+      636
+    ],
+    "sha256": "bbd5c566af18b374fc3e74ff7f5d18e45b216ad293e3688deed4b579dbd48f87"
+  },
+  {
+    "file": "S02_lantern.png",
+    "crop": [
+      42,
+      193,
+      940,
+      638
+    ],
+    "sha256": "363a64a9f781c97aeaf9c99436a0d904c8fef6afbf39085efd4c57b6ca834827"
+  },
+  {
+    "file": "S03_helmet.png",
+    "crop": [
+      42,
+      192,
+      940,
+      640
+    ],
+    "sha256": "501634aa3c63c39562089e3df1a863ac83ce5853c9eb27835cf62492a08c3b6a"
+  },
+  {
+    "file": "S04_dynamite.png",
+    "crop": [
+      42,
+      194,
+      940,
+      636
+    ],
+    "sha256": "345ab41fc39aa572a14080349b6eaba2c1b43ef89a50cc6b27a4fe827bd6ea06"
+  },
+  {
+    "file": "S05_emerald.png",
+    "crop": [
+      42,
+      191,
+      940,
+      642
+    ],
+    "sha256": "71d1497bb82eac9cfeef4b023cd4d871503c20509380a92e184ba1b78ff158e7"
+  },
+  {
+    "file": "S06_ruby.png",
+    "crop": [
+      42,
+      190,
+      940,
+      644
+    ],
+    "sha256": "e45eafd5e022d164d28f09c281b958d917537f5dabd8b521484b8031b4ab64e5"
+  },
+  {
+    "file": "S07_gold.png",
+    "crop": [
+      42,
+      187,
+      940,
+      650
+    ],
+    "sha256": "c450baaf393b08fe802eaa1e3a17cf6129394e12c71703a542d313d8aa44ee99"
+  },
+  {
+    "file": "S08_diamond.png",
+    "crop": [
+      42,
+      190,
+      940,
+      644
+    ],
+    "sha256": "8da972f4cafbc19ea631a23ccf6f1f69e31e59df240fc8ef38df5446f05a941b"
+  }
+]

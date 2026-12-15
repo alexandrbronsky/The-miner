@@ -30,3 +30,6 @@ Keep the original title and two distinct compositions. Use matching base and log
 
 ## Visual quality 02
 Use the fixed frame and matching mask at the same origin. Symbols render under the frame. Spin overlaps its lower edge. Keep existing main-screen geometry and original symbol sources for stage 03.
+
+## Visual quality 03
+Use the 900×564 inner textures from assets/visual-03 beneath the matching visual-02 window mask. Preserve the 1024×1024 masters. Approval covers static regular symbols only.

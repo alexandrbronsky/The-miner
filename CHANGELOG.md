@@ -10,3 +10,5 @@
 - Visual quality 01 approved. Added the original-title layers, source references, export checks and six resolution/scene combinations.
 
 - Visual quality 02 approved. Added fixed frame, aligned window masks, coordinates and static test viewer at assets/visual-02.
+
+- Visual quality 03 approved. Added S01–S08 inner textures, source coordinates, preview and results for 24 layout checks.

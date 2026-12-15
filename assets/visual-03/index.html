@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The Miner · Символы</title><style>
+*{box-sizing:border-box}body{max-width:1280px;background:#100e0c;color:#eadac2;font:15px/1.45 system-ui;margin:auto}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:15px 2%}b{color:#f5c381;letter-spacing:1px}button,a{background:#251d16;color:#f5dfb9;border:1px solid #735533;border-radius:8px;padding:10px 12px;font:inherit;cursor:pointer;text-decoration:none}button[aria-pressed=true]{color:#1e1105;background:#f8cb84}main{aspect-ratio:16/9}img{display:block;width:100%}section{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 2%}section a{padding:7px}section img{aspect-ratio:900/564;margin-bottom:8px}p{margin:0 2% 12px}body.full main{position:fixed;inset:0;display:grid;place-items:center;aspect-ratio:auto;background:#000;z-index:1}body.full main img{width:min(100vw,177.77778dvh)}@media(max-width:850px){body{font-size:13px}a,button{padding:8px}nav{gap:4px}}@media(max-width:600px){section{grid-template-columns:1fr 1fr}}
+</style><header><b>THE MINER · СИМВОЛЫ 03</b><nav><button>Новые</button><button>До замены</button><button>Сменить раскладку</button></nav></header>
+<main><img alt="Игровое поле" src="scene-1280.png"></main>
+<footer><button id="big">На весь экран</button><a href="scene-1920.png">Full HD</a><a href="scene-3840.png">4K</a></footer>
+<p id="info"></p><section></section>
+<script>
+let shift=0;const tabs=[...document.querySelectorAll('nav button')],screenImg=document.querySelector('main img');
+function show(n){
+ if(n===2)shift=(shift+1)%8;else shift=0;
+ screenImg.src=n===1?'original.png':shift?'swap'+shift+'.png':'scene-1280.png';
+ tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===n));
+ document.querySelector('#info').textContent=['17 обычных ячеек обновлены. Нажмите на символ ниже, чтобы открыть его PNG.','Макет с утверждённой рамой 02 до замены символов.','Раскладка '+(shift+1)+' из 8 · Специальные символы остаются на месте.'][n]
+}
+tabs.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+document.querySelector('#big').onclick=()=>document.body.classList.add('full');screenImg.onclick=()=>document.body.classList.remove('full');onkeydown=e=>{if(e.key==='Escape')screenImg.click()};
+['Кирка','Фонарь','Каска','Динамит','Изумруд','Рубин','Золото','Алмаз'].forEach((name,i)=>{
+ const id='S0'+(i+1),a=document.createElement('a');a.href=id+'.png';a.innerHTML='<img alt="'+name+'" src="'+a.href+'">'+id+' · '+name;document.querySelector('section').append(a)
+})
+</script></html>
