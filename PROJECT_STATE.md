@@ -21,3 +21,6 @@ Read AGENTS.md and DESIGN_LOCK.md. GitHub first; no Vercel. No live-money integr
 
 ## Navigation
 MASTER_PLAN.md — roadmap; APPROVED.md — approvals; DECISIONS.md — historical decisions; ASSETS.json — baseline file inventory; CHANGELOG.md — management milestones. Historical checkpoint available in baseline commit.
+
+## Verified asset update
+See assets/symbols/README.md and assets/SHA256SUMS.txt. The new files restore the 012 PNG pair and 014 mechanism artwork and add current symbol media. All four videos decoded to 105 frames each. The 013 original is still unverified. Stage 018.1 has local review builds only. Next locate the original base scene and confirm integration separately. Root index.html and stages 015–017 are unchanged.

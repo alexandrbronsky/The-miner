@@ -4,3 +4,5 @@
 - Updated current checkpoint, agent instructions and historical publication status; added master plan, design lock, approval register and asset inventory.
 - Management-only changes; no game code, original assets, import workflow or root index changes intended.
 - 018.1 candidate remains open. No runtime tests performed in this audit.
+
+- Restored verified 012 and 014 PNGs, added S01–S08 and Wild artwork and four standardized symbol animations. Recorded Scatter v3 and Unique Wild take 2.
