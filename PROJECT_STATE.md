@@ -34,3 +34,8 @@ Check browser demo and Continue interaction; identify original approved assets a
 - Import workflow: .github/workflows/import-approved-assets.yml; importer: tools/import_approved_assets.py; instructions: imports/README.md. Exact per-stage SHA256SUMS.txt files are committed for 015 and 016.
 - Owner uploads prepared stage-numbered ZIP batches (<25 MiB each) to imports/ on main via browser; the workflow validates every file, imports complete batches only, creates IMPORT_RECEIPT.md, and removes inbox copies. Existing approved assets and root index.html must not be overwritten. For future approved stages, commit the checksum manifest first.
 - Local tests passed: incomplete archive remains pending, tampered asset rejected, complete batches restore all 19 approved files byte-for-byte. GitHub-hosted run has not yet been verified; awaits owner upload of 015-01.zip, 015-02.zip, 016-01.zip. Publication remains pending until receipts and repository files are verified.
+
+## Checkpoint — stage 017 B (2026-12-15)
+- Stage 015 and 016 publication verified by import receipts: all 19 assets match approved manifests.
+- Owner approved stage 017 B original hinged door reverse video and integration. See docs/decisions/017-original-vault-closing.md.
+- Stage 017 manifest committed; 017-01.zip prepared and locally verified, awaiting upload to imports/. Root index.html unchanged. Hosted return to base game remains unverified. Next: verify import receipt and hosted navigation before marking complete.
