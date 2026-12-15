@@ -16,3 +16,4 @@ These names are recovered from prior conversation summaries; full technical deta
 ## Subsequent approvals
 - 010–014: see individual records in docs/decisions/.
 - 015 — Bonus Game Interface, A, all substages approved 2026-12-15. [Final decision](docs/decisions/015-bonus-game-interface.md). Asset publication pending; manifest recorded.
+- 016 — Golden Treasure Result, B, selected and UI verified 2026-12-15. [Decision](docs/decisions/016-bonus-result.md). Build source committed; original binary and generated HTML transfer pending.
