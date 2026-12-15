@@ -27,3 +27,6 @@ Use assets/symbols/scatter-v3.mp4 with one continuous opening and separate highl
 
 ## Visual quality 01
 Keep the original title and two distinct compositions. Use matching base and logo PNGs with layout.json coordinates. The reconstructed background behind each title and scaled derivatives are documented in assets/visual-01. Visual quality 02 covers the fixed 5×4 frame and requires separate review.
+
+## Visual quality 02
+Use the fixed frame and matching mask at the same origin. Symbols render under the frame. Spin overlaps its lower edge. Keep existing main-screen geometry and original symbol sources for stage 03.

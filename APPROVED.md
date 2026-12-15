@@ -15,3 +15,6 @@ The owner approved Scatter v3 and selected only Unique Wild take 2 from the long
 
 ## Visual quality 01 — approved
 Original lettering, main mockup and mine view at 720p, 1080p and 2160p. See [layers and source notes](assets/visual-01/README.md). PNG reassembly error at most 1/255 per channel. Separate alternative logo excluded.
+
+## Visual quality 02 — approved
+Fixed 5×4 frame and window masks in [assets/visual-02](assets/visual-02/README.md). Reviewed on mobile-size previews. All 20 test layouts at 720p preserved pixels outside the windows. The owner authorized merging stage 02 into main.
