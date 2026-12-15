@@ -1,0 +1,33 @@
+name: Import approved assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'imports/*.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: approved-asset-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and import approved files
+        run: python3 tools/import_approved_assets.py
+      - name: Commit verified assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- prototypes imports
+          if git diff --cached --quiet; then
+            echo "No complete batch to import."
+          else
+            git commit -m "Import verified approved assets"
+            git push origin HEAD:main
+          fi
