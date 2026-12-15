@@ -9,3 +9,6 @@
 | 018.1 | Started; visual approval pending | PROJECT_STATE.md | Not assembled or tested in this task |
 
 Management documents authorized 2026-12-15. No approval of a new game build implied. Historical decisions in DECISIONS.md and docs/decisions/ remain intact.
+
+## Symbol review
+The owner approved Scatter v3 and selected only Unique Wild take 2 from the long source. See [asset paths and validation](assets/symbols/README.md). Stage 018.1 remains open.

@@ -21,3 +21,6 @@ These names are recovered from prior conversation summaries; full technical deta
 
 ## Publication status correction — 2026-12-15
 The pending-transfer labels above are historical. Import receipts and repository inventory now confirm 015 (15), 016 (4), 017 (5) approved assets present. Hosted navigation remains unverified. 018.1 is open; no new visual approval. See PROJECT_STATE.md and APPROVED.md.
+
+## Symbols — publication selection
+Use assets/symbols/scatter-v3.mp4 with one continuous opening and separate highlights. Only assets/symbols/unique-wild.mp4 (second take, long source) was selected for Unique Wild. Standardized special clips run for 3.5 seconds. Stage 012 PNGs and the two stage 014 mechanism PNGs match their decision hashes.
