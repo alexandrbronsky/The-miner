@@ -22,3 +22,9 @@ Check browser demo and Continue interaction; identify original approved assets a
 - Owner approved publication. Decision and manifest committed; original HTML/images still pending transfer. Archive prepared in conversation. Do not claim all files are uploaded.
 - Final standalone prototype has static reels, demonstration counter and multiplier UI only. No sound or production mathematics. Root index.html unchanged.
 - Next: transfer exact approved files, verify hashes; then propose next stage visually for approval.
+
+## Checkpoint — stage 016 B (2026-12-15)
+- Owner selected B, Golden Treasure Result, and requested publication after functional verification. [Decision and verified asset hashes](docs/decisions/016-bonus-result.md).
+- Original 015 archive recovered locally. Tested standalone stage 016 B UI passes desktop and mobile Chromium tests: 12 advances, result modal, Continue, reset, no JS errors. Original 015.5 layout retained; plaque only extracted from B design.
+- Build source at prototypes/016/build_016.py. Exact 015 and 016 HTML/images still pending transfer; no claim of complete publication. Root index.html unchanged. Static demonstration only, no production math or actual base-game transition.
+- Next: transfer original files into prototypes/015/ and prototypes/016/ and verify recorded hashes. Propose stage 017 only after owner review.
