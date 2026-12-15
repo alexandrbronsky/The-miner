@@ -1,0 +1,6 @@
+# Management changelog
+## 2026-12-15 — stage 018 handoff
+- Audited baseline 7b541eb6484f5b1f8f060edca8cda3dbb43a423c; stage 015, 016 and 017 receipts confirm 24 approved assets imported.
+- Updated current checkpoint, agent instructions and historical publication status; added master plan, design lock, approval register and asset inventory.
+- Management-only changes; no game code, original assets, import workflow or root index changes intended.
+- 018.1 candidate remains open. No runtime tests performed in this audit.

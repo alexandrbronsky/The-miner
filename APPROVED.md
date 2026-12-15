@@ -1,0 +1,11 @@
+# Approval register
+| Stage | Owner decision | Repository evidence | Validation |
+|---|---|---|---|
+| 001–009 | Partial recovered decisions | DECISIONS.md | Missing details not invented |
+| 010–014 | Approved | docs/decisions/ | Individual records |
+| 015 A | All substages approved; publication authorized | prototypes/015/IMPORT_RECEIPT.md | 15 assets match manifest per receipt |
+| 016 B | Golden Treasure Result; publish if functional | prototypes/016/IMPORT_RECEIPT.md | 4 assets match manifest; prior local UI tests recorded |
+| 017 B | Original video and integration approved | prototypes/017/IMPORT_RECEIPT.md | 5 assets match manifest; hosted navigation unverified |
+| 018.1 | Started; visual approval pending | PROJECT_STATE.md | Not assembled or tested in this task |
+
+Management documents authorized 2026-12-15. No approval of a new game build implied. Historical decisions in DECISIONS.md and docs/decisions/ remain intact.

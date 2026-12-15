@@ -18,3 +18,6 @@ These names are recovered from prior conversation summaries; full technical deta
 - 015 — Bonus Game Interface, A, all substages approved 2026-12-15. [Final decision](docs/decisions/015-bonus-game-interface.md). Asset publication pending; manifest recorded.
 - 016 — Golden Treasure Result, B, selected and UI verified 2026-12-15. [Decision](docs/decisions/016-bonus-result.md). Build source committed; original binary and generated HTML transfer pending.
 - 017 — Original Vault Closing, B, video and UI integration approved. [Decision](docs/decisions/017-original-vault-closing.md). Asset upload pending; hosted return unverified.
+
+## Publication status correction — 2026-12-15
+The pending-transfer labels above are historical. Import receipts and repository inventory now confirm 015 (15), 016 (4), 017 (5) approved assets present. Hosted navigation remains unverified. 018.1 is open; no new visual approval. See PROJECT_STATE.md and APPROVED.md.
