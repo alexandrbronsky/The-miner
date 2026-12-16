@@ -14,3 +14,5 @@
 - Visual quality 03 approved. Added S01–S08 inner textures, source coordinates, preview and results for 24 layout checks.
 
 - Visual quality 04 approved. Added four 105-frame clips, initial frames and the special-symbol viewer.
+
+- Visual quality 05 approved. Added the interactive panel preview and verified media at assets/visual-05.

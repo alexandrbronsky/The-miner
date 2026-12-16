@@ -1,0 +1,100 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE MINER · Панель 05</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0a09;color:#f6e2bf;font:15px/1.45 system-ui;min-height:100svh;display:grid;place-items:center}
+article{width:min(100%,1280px)}header,footer,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{padding:10px 2%;justify-content:space-between}b{color:#ffcb86;letter-spacing:1px}
+button,a{font:inherit;background:#211b16;border:1px solid #79562c;color:#ffe1ad;border-radius:8px;padding:9px 14px;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #fff3a7;outline-offset:2px}
+main{width:100%;aspect-ratio:16/9;position:relative;container-type:inline-size;isolation:isolate;user-select:none;-webkit-user-select:none}
+#board,canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+main button{position:absolute;padding:0;border:none;background:transparent;outline-offset:0;transition:box-shadow .16s,background .16s;border-radius:1.1cqw;-webkit-tap-highlight-color:transparent}
+main button:after{content:'';position:absolute;inset:-.75cqw}
+main button:active:not(:disabled){background:#16090050;box-shadow:inset 0 0 1.2cqw #080401}
+main button[aria-pressed=true]{box-shadow:inset 0 0 1.6cqw #ffc640a6,0 0 1cqw #e29422a8;outline:1px solid #ffdc7f}
+main button:disabled{background:#0b09068c;cursor:default}
+@media(hover:hover){button:hover:not(:disabled){background-color:#ffe88821;box-shadow:0 0 12px #f7a43d63}}
+#spin{border-radius:50%}#spin.active{box-shadow:inset 0 0 2cqw #ffa42a,0 0 1.6cqw #ffa32a}
+#spin.active:before{content:'';position:absolute;inset:14%;border-radius:50%;background:linear-gradient(#ffeb99,#ed9016) center/34% 34% no-repeat,radial-gradient(#251408 40%,#321b09f7 68%,#af6724);box-shadow:0 0 .7cqw #faac45}
+#bet{position:absolute;left:28.7%;top:84.45%;width:8%;height:4.3%;font:600 2.03cqw/2.42cqw Arial;text-align:center;color:#ffdd88;text-shadow:0 0 .35cqw #b25519;background:linear-gradient(90deg,transparent,#100d0b 16%,#100d0b 84%,transparent)}
+#count{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#ffe6ac;font:bold 1.45cqw system-ui;background:#1a1109;border:1px solid #b28648;border-radius:5px;padding:.2cqw .65cqw}
+dialog{background:linear-gradient(145deg,#2c2015,#110d09);color:#fff1d2;border:1px solid #c39354;border-radius:12px;padding:20px;max-width:min(420px,94vw);max-height:90dvh}dialog::backdrop{background:#000b}h2{font:25px Georgia;margin:0 0 8px;color:#ffcc7c}dialog p{margin:10px 0}article>p{margin:0 2% 12px;color:#c7b394;font-size:13px}
+body.full main{width:min(100vw,177.7777778dvh);position:fixed;inset:0;margin:auto;z-index:3}
+body.full article{width:100%;height:100dvh}body.full header,body.full footer,body.full article>p{display:none}
+#leave{display:none}body.full #leave{display:block;position:fixed;top:max(env(safe-area-inset-top),6px);right:max(env(safe-area-inset-right),6px);z-index:4;font-size:18px;padding:4px 11px;background:#100b08b0}
+@media(max-width:850px){body{font-size:13px}header,footer{padding:7px 2%}nav button,a{padding:7px 9px}}
+@media(max-width:550px){main button:after{inset:-1.6cqw}#minus:after,#plus:after{inset:-2.3cqw -1cqw}article>p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<article><header><b>THE MINER · ПАНЕЛЬ 05</b><nav><button id="reset">Сброс</button><button id="full">На весь экран</button></nav></header>
+<main><img id="board" src="board.png" alt="THE MINER · 5 барабанов по 4 символа"><canvas width="1280" height="720"></canvas>
+<button id="info" aria-label="Информация"></button><button id="minus" aria-label="Уменьшить ставку"></button><output id="bet" hidden>1.00</output><button id="plus" aria-label="Увеличить ставку"></button><button id="spin" aria-label="Запуск" disabled></button><button id="turbo" aria-label="Турбо" aria-pressed="false"></button><button id="auto" aria-label="Автоповтор" aria-pressed="false"><span id="count" hidden></span></button></main>
+<footer><span id="status" role="status">Загрузка…</span></footer>
+<p>Демо кнопок · Spin запускает анимации, повторное нажатие их останавливает. Баланс и выигрыш фиксированы. Для телефона удобнее горизонтальный режим.</p>
+</article><button id="leave" aria-label="Выйти из полноэкранного режима">×</button>
+<dialog id="help"><h2>Панель управления</h2><p>− и + меняют демонстрационную ставку. Spin запускает три анимации и позволяет остановить их в любой момент.</p><p>Turbo ускоряет просмотр вдвое. Auto повторяет показ выбранное число раз. Автоповтор можно прервать кнопкой Spin или Auto.</p><p>Тест интерфейса без списаний, начислений и определения выигрыша.</p><form method="dialog"><button>Закрыть</button></form></dialog>
+<dialog id="repeat"><h2>Автоповтор</h2><p>Сколько раз показать анимации?</p><nav><button data-times="3">3</button><button data-times="5">5</button><button data-times="10">10</button><button id="cancel">Отмена</button></nav></dialog>
+<script>
+const $=s=>document.getElementById(s);
+const layout={info:[213,588,55,53],minus:[301,588,54,53],plus:[482,588,54,53],spin:[565,544,150,151],turbo:[739,588,125,53],auto:[894,588,130,53]};
+for(const [id,[x,y,w,h]] of Object.entries(layout))Object.assign($(id).style,{left:x/12.8+'%',top:y/7.2+'%',width:w/12.8+'%',height:h/7.2+'%'});
+const bets=[10,20,50,100,200,500,1000],g=document.querySelector('canvas').getContext('2d'),mask=new Image();
+mask.src='windows.png';
+const clips=[['wild',250,340,150,93],['unique',728,444,147,94],['scatter',886,340,147,93]].map(([id,x,y,w,h])=>{
+ const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=id+'.mp4';
+ return {v,x,y,w,h}
+});
+let index=3,turbo=false,active=false,auto=false,remaining=0,epoch=0,raf,ready=false;
+const say=msg=>$('status').textContent=msg;
+function update(){
+ $('bet').hidden=index===3;$('bet').textContent=(bets[index]/100).toFixed(2);
+ $('minus').disabled=active||index===0;$('plus').disabled=active||index===bets.length-1;
+ $('spin').disabled=!ready;$('spin').classList.toggle('active',active);
+ $('spin').setAttribute('aria-label',active?'Остановить':'Запуск');
+ $('auto').disabled=!ready||(active&&!auto);
+ $('turbo').setAttribute('aria-pressed',String(turbo));$('auto').setAttribute('aria-pressed',String(auto));
+ $('count').hidden=!auto;$('count').textContent='× '+remaining;
+}
+function stop(msg){
+ epoch++;cancelAnimationFrame(raf);active=auto=false;remaining=0;
+ for(const {v} of clips){v.pause();v.currentTime=0}
+ g.clearRect(0,0,1280,720);update();say(msg)
+}
+function tick(n){
+ if(epoch!==n)return;
+ g.clearRect(0,0,1280,720);
+ for(const {v,x,y,w,h} of clips){
+  if(v.readyState<2)continue;
+  const k=Math.max(w/768,h/480);
+  g.drawImage(v,x+(w-768*k)/2,y+(h-480*k)/2,768*k,480*k)
+ }
+ g.globalCompositeOperation='destination-in';g.drawImage(mask,224,114);g.globalCompositeOperation='source-over';
+ if(clips.every(c=>c.v.ended)){
+  if(--remaining>0)run();else stop('Показ завершён');
+ }else raf=requestAnimationFrame(()=>tick(n))
+}
+async function run(){
+ const n=++epoch;active=true;update();say(auto?'Осталось показов — '+remaining:'Просмотр анимаций');
+ try{
+  await Promise.all(clips.map(({v})=>{v.currentTime=0;v.playbackRate=turbo?2:1;return v.play()}));
+  tick(n)
+ }catch{if(epoch===n)stop('Ошибка воспроизведения. Повторите запуск.')}
+}
+function spin(){if(!ready)return;if(active)stop('Остановлено');else{remaining=1;run()}}
+$('spin').onclick=spin;
+for(const [id,d] of [['plus',1],['minus',-1]])$(id).onclick=()=>{index+=d;update();say('Демо-ставка '+$('bet').textContent)};
+$('turbo').onclick=()=>{turbo=!turbo;clips.forEach(({v})=>v.playbackRate=turbo?2:1);update();say(turbo?'Turbo ×2':'Обычная скорость')};
+$('auto').onclick=()=>auto?stop('Автоповтор остановлен'):$('repeat').showModal();
+$('cancel').onclick=()=>$('repeat').close();
+document.querySelectorAll('[data-times]').forEach(b=>b.onclick=()=>{$('repeat').close();auto=true;remaining=Number(b.dataset.times);run()});
+$('info').onclick=()=>{if(active)stop('Остановлено');$('help').showModal()};
+$('reset').onclick=()=>{index=3;turbo=false;stop('Исходные значения')};
+$('full').onclick=()=>document.body.classList.add('full');
+$('leave').onclick=()=>document.body.classList.remove('full');
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)stop('Показ остановлен')});
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;
+ if(e.key==='Escape'){if(active)stop('Остановлено');else $('leave').click()}
+ if(e.code==='Space'&&!e.repeat&&e.target===document.body){e.preventDefault();spin()}
+});
+update();
+Promise.all([mask.decode(),$('board').decode()]).then(()=>{ready=true;update();say('Демо · Нажмите Spin')}).catch(()=>say('Не удалось загрузить сцену'));
+</script></html>

@@ -24,3 +24,6 @@ Owner approved S01–S08 and authorized the merge to main. See [textures and lay
 
 ## Visual quality 04 — approved
 Owner approved Wild, Unique Wild take 2, Scatter v3 and Vault Key for the [special symbol viewer](assets/visual-04/README.md) and authorized merging to main. Playback checked in mobile Chromium emulation.
+
+## Visual quality 05 — approved
+Owner approved the [control panel](assets/visual-05/README.md) and authorized merging to main. Chromium checks passed at 390×844, 844×390 and 1280×720. The demo retains a fixed balance and win.
