@@ -39,3 +39,6 @@ Use the 768×480 silent derivatives in assets/visual-04 under the frame 02 mask.
 
 ## Visual quality 05
 Preserve the panel layout and states for Info, amount controls, Spin or Stop, Turbo and Auto. Demo settings use double-speed playback and repeat counts of 3, 5 or 10. These are interface settings only.
+
+## Visual quality 06
+Keep the five staggered stops over 1.8 s and the 3.5 s normal-speed clips. Cache the first decoded frames, rewind during travel and blend from the frozen landing. Layouts are scripted for review only.

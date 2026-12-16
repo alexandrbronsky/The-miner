@@ -16,3 +16,5 @@
 - Visual quality 04 approved. Added four 105-frame clips, initial frames and the special-symbol viewer.
 
 - Visual quality 05 approved. Added the interactive panel preview and verified media at assets/visual-05.
+
+- Visual quality 06 approved. Added assets/visual-06 including the corrected Scatter and Unique Wild transition.
