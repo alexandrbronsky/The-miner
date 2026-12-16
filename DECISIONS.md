@@ -42,3 +42,15 @@ Preserve the panel layout and states for Info, amount controls, Spin or Stop, Tu
 
 ## Visual quality 06
 Keep the five staggered stops over 1.8 s and the 3.5 s normal-speed clips. Cache the first decoded frames, rewind during travel and blend from the frozen landing. Layouts are scripted for review only.
+
+## 07 — Combination highlights
+Use the gold rim and play clips only in participating cells. Refill after destruction and evaluate the next cascade within the same spin. The three-chest example is for visual review.
+
+## 07.1 — Base game multiplier trigger
+Owner confirmed one progression step per cascade if any winning combination includes Unique Wild. Evaluate all wins from the same board together. Multiple winning lines sharing Unique Wild count once. Mere presence, regular Wild and ordinary wins do not advance the multiplier. Reevaluate after each refill. Golden Rush retains the Vault Key trigger from decision 012. The base game ladder and payout timing remain provisional. Consecutive participation is defined below.
+
+## 07.2 — Consecutive Unique Wild participation
+Keep the winning Unique Wild in its cell while it participates in consecutive winning cascades. Disable the boost on the missed cascade and replace the previously active miner on refill. The on-symbol badge was superseded by 07.3. The numeric ladder remains provisional.
+
+## 07.3 — Multiplier display revision
+Keep the cascade mechanics. Replace the persistent symbol badge with a brief golden multiplier centered over the reels that fades out. Approved timing is 1.2 s or 0.8 s in Turbo. The owner approved the consolidated 07–07.3 build for main.
