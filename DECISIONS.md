@@ -36,3 +36,6 @@ Use the 900×564 inner textures from assets/visual-03 beneath the matching visua
 
 ## Visual quality 04
 Use the 768×480 silent derivatives in assets/visual-04 under the frame 02 mask. Preserve the 1024×1024 masters. The demo key position is for visual review only.
+
+## Visual quality 05
+Preserve the panel layout and states for Info, amount controls, Spin or Stop, Turbo and Auto. Demo settings use double-speed playback and repeat counts of 3, 5 or 10. These are interface settings only.
