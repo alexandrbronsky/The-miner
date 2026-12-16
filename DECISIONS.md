@@ -33,3 +33,6 @@ Use the fixed frame and matching mask at the same origin. Symbols render under t
 
 ## Visual quality 03
 Use the 900×564 inner textures from assets/visual-03 beneath the matching visual-02 window mask. Preserve the 1024×1024 masters. Approval covers static regular symbols only.
+
+## Visual quality 04
+Use the 768×480 silent derivatives in assets/visual-04 under the frame 02 mask. Preserve the 1024×1024 masters. The demo key position is for visual review only.

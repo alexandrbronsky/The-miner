@@ -12,3 +12,5 @@
 - Visual quality 02 approved. Added fixed frame, aligned window masks, coordinates and static test viewer at assets/visual-02.
 
 - Visual quality 03 approved. Added S01–S08 inner textures, source coordinates, preview and results for 24 layout checks.
+
+- Visual quality 04 approved. Added four 105-frame clips, initial frames and the special-symbol viewer.
