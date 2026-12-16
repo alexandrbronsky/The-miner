@@ -27,3 +27,6 @@ Owner approved Wild, Unique Wild take 2, Scatter v3 and Vault Key for the [speci
 
 ## Visual quality 05 — approved
 Owner approved the [control panel](assets/visual-05/README.md) and authorized merging to main. Chromium checks passed at 390×844, 844×390 and 1280×720. The demo retains a fixed balance and win.
+
+## Visual quality 06
+Owner verified the flicker fix and approved [reel motion](assets/visual-06/README.md) for main. Chromium passed at 390×844, 844×390 and 1280×720. The landing matched the first displayed clip frame in three consecutive Turbo repeats.

@@ -1,0 +1,196 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE MINER · Барабаны 06</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0a09;color:#f6e2bf;font:15px/1.45 system-ui;min-height:100svh;display:grid;place-items:center}
+article{width:min(100%,1280px)}header,footer,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{padding:10px 2%;justify-content:space-between}b{color:#ffcb86;letter-spacing:1px}
+button,a{font:inherit;background:#211b16;border:1px solid #79562c;color:#ffe1ad;border-radius:8px;padding:9px 14px;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #fff3a7;outline-offset:2px}
+main{width:100%;aspect-ratio:16/9;position:relative;container-type:inline-size;isolation:isolate;user-select:none;-webkit-user-select:none}
+#board,canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+main button{position:absolute;padding:0;border:none;background:transparent;outline-offset:0;transition:box-shadow .16s,background .16s;border-radius:1.1cqw;-webkit-tap-highlight-color:transparent}
+main button:after{content:'';position:absolute;inset:-.75cqw}
+main button:active:not(:disabled){background:#16090050;box-shadow:inset 0 0 1.2cqw #080401}
+main button[aria-pressed=true]{box-shadow:inset 0 0 1.6cqw #ffc640a6,0 0 1cqw #e29422a8;outline:1px solid #ffdc7f}
+main button:disabled{background:#0b09068c;cursor:default}
+@media(hover:hover){button:hover:not(:disabled){background-color:#ffe88821;box-shadow:0 0 12px #f7a43d63}}
+#spin{border-radius:50%}#spin.active{box-shadow:inset 0 0 2cqw #ffa42a,0 0 1.6cqw #ffa32a}
+#spin.active:before{content:'';position:absolute;inset:14%;border-radius:50%;background:linear-gradient(#ffeb99,#ed9016) center/34% 34% no-repeat,radial-gradient(#251408 40%,#321b09f7 68%,#af6724);box-shadow:0 0 .7cqw #faac45}
+#bet{position:absolute;left:28.7%;top:84.45%;width:8%;height:4.3%;font:600 2.03cqw/2.42cqw Arial;text-align:center;color:#ffdd88;text-shadow:0 0 .35cqw #b25519;background:linear-gradient(90deg,transparent,#100d0b 16%,#100d0b 84%,transparent)}
+#count{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#ffe6ac;font:bold 1.45cqw system-ui;background:#1a1109;border:1px solid #b28648;border-radius:5px;padding:.2cqw .65cqw}
+dialog{background:linear-gradient(145deg,#2c2015,#110d09);color:#fff1d2;border:1px solid #c39354;border-radius:12px;padding:20px;max-width:min(420px,94vw);max-height:90dvh}dialog::backdrop{background:#000b}h2{font:25px Georgia;margin:0 0 8px;color:#ffcc7c}dialog p{margin:10px 0}article>p{margin:0 2% 12px;color:#c7b394;font-size:13px}
+body.full main{width:min(100vw,177.7777778dvh);position:fixed;inset:0;margin:auto;z-index:3}
+body.full article{width:100%;height:100dvh}body.full header,body.full footer,body.full article>p{display:none}
+#leave{display:none}body.full #leave{display:block;position:fixed;top:max(env(safe-area-inset-top),6px);right:max(env(safe-area-inset-right),6px);z-index:4;font-size:18px;padding:4px 11px;background:#100b08b0}
+@media(max-width:850px){body{font-size:13px}header,footer{padding:7px 2%}nav button,a{padding:7px 9px}}
+@media(max-width:550px){main button:after{inset:-1.6cqw}#minus:after,#plus:after{inset:-2.3cqw -1cqw}article>p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<article><header><b>THE MINER · БАРАБАНЫ 06</b><nav><button id="reset">Сброс</button><button id="full">На весь экран</button></nav></header>
+<main><img id="board" src="board.png" alt="THE MINER · 5 барабанов по 4 символа"><canvas width="1280" height="720"></canvas>
+<button id="info" aria-label="Информация"></button><button id="minus" aria-label="Уменьшить ставку"></button><output id="bet" hidden>1.00</output><button id="plus" aria-label="Увеличить ставку"></button><button id="spin" aria-label="Запуск" disabled></button><button id="turbo" aria-label="Турбо" aria-pressed="false"></button><button id="auto" aria-label="Автоповтор" aria-pressed="false"><span id="count" hidden></span></button></main>
+<footer><span id="status" role="status">Загрузка…</span></footer>
+<p>Spin запускает барабаны. Нажмите ещё раз для остановки. Раскладки заданы заранее. Баланс и выигрыш фиксированы. Для телефона удобнее горизонтальный режим.</p>
+</article><button id="leave" aria-label="Выйти из полноэкранного режима">×</button>
+<dialog id="help"><h2>Панель управления</h2><p>− и + меняют демонстрационную ставку. Spin запускает барабаны и три анимации и позволяет остановить их в любой момент.</p><p>Turbo ускоряет просмотр вдвое. Auto повторяет показ выбранное число раз. Автоповтор можно прервать кнопкой Spin или Auto.</p><p>Тест интерфейса без списаний, начислений и определения выигрыша.</p><form method="dialog"><button>Закрыть</button></form></dialog>
+<dialog id="repeat"><h2>Автоповтор</h2><p>Сколько раз показать анимации?</p><nav><button data-times="3">3</button><button data-times="5">5</button><button data-times="10">10</button><button id="cancel">Отмена</button></nav></dialog>
+<script>
+const $=s=>document.getElementById(s);
+const layout={info:[213,588,55,53],minus:[301,588,54,53],plus:[482,588,54,53],spin:[565,544,150,151],turbo:[739,588,125,53],auto:[894,588,130,53]};
+for(const [id,[x,y,w,h]] of Object.entries(layout))Object.assign($(id).style,{left:x/12.8+'%',top:y/7.2+'%',width:w/12.8+'%',height:h/7.2+'%'});
+const bets=[10,20,50,100,200,500,1000],g=document.querySelector('canvas').getContext('2d'),mask=new Image();
+mask.src='windows.png';
+const clips=['wild','scatter','unique'].map((id,i)=>{
+ const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=id+'.mp4';
+ return {v,id:8+i}
+});
+let index=3,turbo=false,active=false,auto=false,remaining=0,epoch=0,raf,ready=false;
+const say=msg=>$('status').textContent=msg;
+function update(){
+ $('bet').hidden=index===3;$('bet').textContent=(bets[index]/100).toFixed(2);
+ $('minus').disabled=active||index===0;$('plus').disabled=active||index===bets.length-1;
+ $('spin').disabled=!ready;$('spin').classList.toggle('active',active);
+ $('spin').setAttribute('aria-label',active?'Остановить':'Запуск');
+ $('auto').disabled=!ready||(active&&!auto);
+ $('turbo').setAttribute('aria-pressed',String(turbo));$('auto').setAttribute('aria-pressed',String(auto));
+ $('count').hidden=!auto;$('count').textContent='× '+remaining;
+}
+const xs=[[250,400],[411,559],[570,716],[728,875],[886,1033]],ys=[[133,225],[236,328],[340,433],[444,538]];
+const posters=['S01','S02','S03','S04','S05','S06','S07','S08','wild','scatter','unique'].map(name=>{
+ const img=new Image();img.src=name+'.png';return img
+});
+const initial=[0,1,2,3,4,5,6,7,0,1,8,4,5,6,9,2,7,3,10,2];
+let round=0,grid=initial,strips=[],phase='idle',clock=0,watchdog;
+function symbol(ctx,img,c,row,offset=0){
+ const [x,x1]=xs[c],[y,y1]=ys[row],ratio=img.videoWidth?1.6:img.width/img.height;
+ const w=Math.max(x1-x+2,(y1-y+2)*ratio),h=w/ratio;
+ ctx.drawImage(img,(x+x1-w)/2,(y+y1-h)/2+offset,w,h)
+}
+// Use a frozen frame from the same decoder for the landing and the first video frame.
+function cacheStart(clip){
+ const {v}=clip;
+ if(clip.start||v.seeking||v.readyState<2||v.currentTime>0.015)return;
+ const image=document.createElement('canvas');
+ image.width=v.videoWidth;image.height=v.videoHeight;
+ image.getContext('2d').drawImage(v,0,0);
+ clip.start=image
+}
+for(const clip of clips){
+ clip.v.addEventListener('loadeddata',()=>cacheStart(clip));
+ clip.v.addEventListener('seeked',()=>cacheStart(clip))
+}
+function buildStrip(c,target){
+ const steps=8+c,canvas=document.createElement('canvas');
+ canvas.width=156;canvas.height=420+104*steps;
+ const b=canvas.getContext('2d'),left=xs[c][0]-3;
+ b.fillStyle='#0c0a09';b.fillRect(0,0,156,canvas.height);
+ b.translate(-left,-126);b.imageSmoothingQuality='high';
+ for(let i=0;i<steps;i++){
+  const id=i<4?target[5*i+c]:(3*i+5*c+round)%8;
+  symbol(b,clips.find(c=>c.id===id)?.start||posters[id],c,i%4,416*Math.floor(i/4))
+ }
+ for(const [y,end] of ys){
+  const dst=y+104*steps;
+  b.drawImage($('board'),left,y,156,end-y,left,dst,156,end-y);
+  b.drawImage(g.canvas,left,y,156,end-y,left,dst,156,end-y)
+ }
+ return {canvas,steps,left}
+}
+function maskFrame(){
+ g.globalCompositeOperation='destination-in';g.drawImage(mask,224,114);g.globalCompositeOperation='source-over'
+}
+function drawMotion(ms){
+ g.clearRect(0,0,1280,720);
+ strips.forEach(({canvas,steps,left},c)=>{
+  const t=Math.max(0,ms-35*c),duration=1000+140*c;
+  // Integral of a trapezoidal speed curve, followed by a short settle.
+  const travel=steps*104,v=travel/(duration-190);
+  let y=travel;
+  if(t<140)y=v*t*t/280;
+  else if(t<duration-240)y=v*(t-70);
+  else if(t<duration)y-=v*(duration-t)**2/480;
+  else if(t<duration+100)y+=2*Math.sin(Math.PI*(t-duration)/100)**2;
+  g.drawImage(canvas,0,Math.round(travel-y),156,420,left,126,156,420)
+ });
+ maskFrame()
+}
+function stop(msg){
+ epoch++;cancelAnimationFrame(raf);clearTimeout(watchdog);
+ if(phase==='moving')drawMotion(1800);
+ strips=[];phase='idle';active=auto=false;remaining=0;
+ for(const {v} of clips)v.pause()
+ update();say(msg)
+}
+async function animate(n){
+ phase='clips';say('Wild · Unique Wild · Scatter');
+ watchdog=setTimeout(()=>{if(n===epoch)stop('Видео недоступно. Повторите запуск.')},13000);
+ try{
+  const landing=document.createElement('canvas');
+  landing.width=834;landing.height=450;
+  landing.getContext('2d').drawImage(g.canvas,-224,-114);
+  await Promise.all(clips.map(({v})=>{v.playbackRate=turbo?2:1;return v.play()}));
+  let first=true;
+  function frame(){
+   if(n!==epoch)return;
+   for(const {v,id} of clips){
+    const i=grid.indexOf(id);
+    if(first||v.seeking||v.readyState<2||v.currentTime<1/30)continue;
+    const c=i%5,row=Math.floor(i/5),[x,end]=xs[c],[y,bottom]=ys[row];
+    // Blend from the fixed landing, never from accumulated video frames.
+    const t=Math.min(1,(v.currentTime-1/30)/0.10);
+    if(t<1)g.drawImage(landing,x-224,y-114,end-x,bottom-y,x,y,end-x,bottom-y);
+    g.globalAlpha=t*t*(3-2*t);
+    symbol(g,v,c,row);
+    g.globalAlpha=1
+   }
+   first=false;
+   maskFrame();
+   if(clips.every(({v})=>v.ended)){
+    clearTimeout(watchdog);
+    if(--remaining>0)run();else stop('Показ завершён')
+   }else raf=requestAnimationFrame(frame)
+  }
+  frame()
+ }catch{if(n===epoch)stop('Видео недоступно. Повторите запуск.')}
+}
+function run(){
+ const n=++epoch;active=true;phase='moving';clock=0;round++;
+ update();say(auto?'Осталось показов — '+remaining:'Барабаны вращаются');
+ // Rewind behind the moving strips, never during the handoff.
+ for(const clip of clips){
+  cacheStart(clip);
+  const {v}=clip;
+  v.pause();
+  if(v.ended||v.currentTime>0)v.currentTime=0
+ }
+ const target=initial.map((_,i)=>initial[(i+7*round)%20]);
+ strips=xs.map((_,c)=>buildStrip(c,target));grid=target;
+ let prev=performance.now();
+ function move(now){
+  if(n!==epoch)return;
+  clock+=Math.max(0,now-prev)*(turbo?2:1);prev=now;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)clock=1800;
+  drawMotion(clock);
+  if(clock<1800)raf=requestAnimationFrame(move);
+  else{strips=[];animate(n)}
+ }
+ raf=requestAnimationFrame(move)
+}
+function spin(){if(!ready)return;if(active)stop('Остановлено');else{remaining=1;run()}}
+$('spin').onclick=spin;
+for(const [id,d] of [['plus',1],['minus',-1]])$(id).onclick=()=>{index+=d;update();say('Демо-ставка '+$('bet').textContent)};
+$('turbo').onclick=()=>{turbo=!turbo;clips.forEach(({v})=>v.playbackRate=turbo?2:1);update();say(turbo?'Turbo ×2':'Обычная скорость')};
+$('auto').onclick=()=>auto?stop('Автоповтор остановлен'):$('repeat').showModal();
+$('cancel').onclick=()=>$('repeat').close();
+document.querySelectorAll('[data-times]').forEach(b=>b.onclick=()=>{$('repeat').close();auto=true;remaining=Number(b.dataset.times);run()});
+$('info').onclick=()=>{if(active)stop('Остановлено');$('help').showModal()};
+$('reset').onclick=()=>{index=3;turbo=false;stop('Исходные значения');round=0;grid=initial;g.clearRect(0,0,1280,720)};
+$('full').onclick=()=>document.body.classList.add('full');
+$('leave').onclick=()=>document.body.classList.remove('full');
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)stop('Показ остановлен')});
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;
+ if(e.key==='Escape'){if(active)stop('Остановлено');else $('leave').click()}
+ if(e.code==='Space'&&!e.repeat&&e.target===document.body){e.preventDefault();spin()}
+});
+update();
+Promise.all([mask.decode(),...posters.map(img=>img.decode()),$('board').decode()]).then(()=>{ready=true;update();say('Демо · Нажмите Spin')}).catch(()=>say('Не удалось загрузить сцену'));
+</script></html>
