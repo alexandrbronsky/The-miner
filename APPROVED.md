@@ -21,3 +21,6 @@ Fixed 5×4 frame and window masks in [assets/visual-02](assets/visual-02/README.
 
 ## Visual quality 03 — approved
 Owner approved S01–S08 and authorized the merge to main. See [textures and layouts](assets/visual-03/README.md). Eight static layouts at three sizes passed coverage and boundary checks.
+
+## Visual quality 04 — approved
+Owner approved Wild, Unique Wild take 2, Scatter v3 and Vault Key for the [special symbol viewer](assets/visual-04/README.md) and authorized merging to main. Playback checked in mobile Chromium emulation.

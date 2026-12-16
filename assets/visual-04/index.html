@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Miner · Специальные символы</title><style>
+*{box-sizing:border-box}body{max-width:1280px;margin:auto;background:#100e0c;color:#ffe9ca;font:15px/1.45 system-ui}header,footer,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{padding:14px 2%;justify-content:space-between}b{color:#efc077;letter-spacing:1px}button,a{color:inherit;background:#261e16;border:1px solid #735533;border-radius:8px;padding:10px 12px;font:inherit;cursor:pointer;text-decoration:none}button[aria-pressed=true],#play{background:#ffcf80;color:#221609}canvas{display:block;width:100%}section{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 2%}video{display:block;width:100%;aspect-ratio:1.6;border-radius:5px;margin-bottom:8px}article{padding:8px;border:1px solid #493729;background:#191511;border-radius:8px}article button{width:100%}p{margin:0 2% 12px}body.full main{position:fixed;inset:0;display:grid;place-items:center;z-index:2;background:#000}body.full canvas{width:min(100vw,177.77778dvh)}@media(max-width:850px){body{font-size:13px}button,a{padding:8px 9px}}@media(max-width:600px){section{grid-template-columns:1fr 1fr}}
+</style>
+<header><b>THE MINER · ЭТАП 04</b><nav><button id="play" disabled>▶ Все символы</button><button id="restore">В начало</button><button id="big">На весь экран</button></nav></header>
+<main><canvas width="1280" height="720"></canvas></main>
+<footer><span id="status">Загрузка…</span><nav><button id="toggle" aria-pressed="false">Примерить ключ</button></nav></footer>
+<section></section><p>Нажмите на название для отдельного просмотра. В режиме примерки ключ временно занимает место алмаза в центре поля. Нажатие на поле закрывает полноэкранный вид.</p>
+<script>
+const $=s=>document.querySelector(s),board=$('canvas'),g=board.getContext('2d'),layer=document.createElement('canvas'),t=layer.getContext('2d');
+layer.width=834;layer.height=450;
+const data=[['wild','Wild',250,340,150,93],['unique','Unique Wild',728,444,147,94],['scatter','Scatter',886,340,147,93],['key','Vault Key',570,236,146,92]];
+const img=file=>{const i=new Image;i.src=file+'.png';return i};
+const base=img('board'),mask=img('windows'),posters=data.map(a=>img(a[0]));
+let key=false,playing=false,raf,epoch=0,ready=false;
+const clips=data.map(([id,title],i)=>{
+ const box=document.createElement('article');
+ box.innerHTML='<video playsinline muted preload="auto" poster="'+id+'.png" src="'+id+'.mp4"></video><button>▶ '+title+'</button>';
+ $('section').append(box);box.lastChild.onclick=()=>start([i]);return box.firstChild
+});
+function render(){
+ g.drawImage(base,0,0);t.clearRect(0,0,834,450);
+ data.forEach(([,name,x,y,w,h],i)=>{
+  if(i===3&&!key)return;
+  const v=clips[i],k=Math.max(w/768,h/480);
+  t.drawImage(v.readyState>=2&&v.currentTime>0?v:posters[i],x-224+(w-768*k)/2,y-114+(h-480*k)/2,768*k,480*k)
+ });
+ t.globalCompositeOperation='destination-in';t.drawImage(mask,0,0);t.globalCompositeOperation='source-over';g.drawImage(layer,224,114);
+}
+function tick(){
+ render();playing=clips.some(v=>!v.paused&&!v.ended);
+ if(playing)raf=requestAnimationFrame(tick);else $('#status').textContent='Завершено · 3,5 с'
+}
+function reset(){
+ ++epoch;cancelAnimationFrame(raf);playing=false;
+ clips.forEach(v=>{v.pause();v.currentTime=0});if(ready)render();$('#status').textContent='Начальный кадр · 3,5 с'
+}
+function setKey(on){key=on;$('#toggle').setAttribute('aria-pressed',String(key));if(ready)render()}
+async function start(ids){
+ if(!ready)return;reset();const n=epoch;
+ if(ids.includes(3))setKey(true);
+ $('#status').textContent='Воспроизведение';
+ try{await Promise.all(ids.map(i=>clips[i].play()));if(n===epoch)tick()}
+ catch{if(n===epoch){reset();$('#status').textContent='Не удалось запустить видео. Повторите нажатие.'}}
+}
+$('#toggle').onclick=()=>setKey(!key);$('#play').onclick=()=>start([0,1,2,3]);$('#restore').onclick=reset;
+$('#big').onclick=()=>{document.body.classList.add('full');start([0,1,2,3])};board.onclick=()=>document.body.classList.remove('full');onkeydown=e=>{if(e.key==='Escape')board.click()};
+Promise.all([base,mask,...posters].map(i=>i.decode())).then(()=>{ready=true;$('#play').disabled=false;reset()})
+</script></html>
