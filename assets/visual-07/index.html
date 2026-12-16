@@ -1,0 +1,460 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE MINER · Каскады 07.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0a09;color:#f6e2bf;font:15px/1.45 system-ui;min-height:100svh;display:grid;place-items:center}
+article{width:min(100%,1280px)}header,footer,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{padding:10px 2%;justify-content:space-between}b{color:#ffcb86;letter-spacing:1px}
+button,a{font:inherit;background:#211b16;border:1px solid #79562c;color:#ffe1ad;border-radius:8px;padding:9px 14px;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #fff3a7;outline-offset:2px}
+main{width:100%;aspect-ratio:16/9;position:relative;container-type:inline-size;isolation:isolate;user-select:none;-webkit-user-select:none}
+#board,canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+main button{position:absolute;padding:0;border:none;background:transparent;outline-offset:0;transition:box-shadow .16s,background .16s;border-radius:1.1cqw;-webkit-tap-highlight-color:transparent}
+main button:after{content:'';position:absolute;inset:-.75cqw}
+main button:active:not(:disabled){background:#16090050;box-shadow:inset 0 0 1.2cqw #080401}
+main button[aria-pressed=true]{box-shadow:inset 0 0 1.6cqw #ffc640a6,0 0 1cqw #e29422a8;outline:1px solid #ffdc7f}
+main button:disabled{background:#0b09068c;cursor:default}
+@media(hover:hover){button:hover:not(:disabled){background-color:#ffe88821;box-shadow:0 0 12px #f7a43d63}}
+#spin{border-radius:50%;color:#ffe9ac;font:bold 1.8cqw Arial;text-shadow:0 1px 3px #000}#spin:not(:empty){background:radial-gradient(circle,#281306 0 42%,transparent 44%)}#spin.active{box-shadow:inset 0 0 2cqw #ffa42a,0 0 1.6cqw #ffa32a}
+#spin.active:before{content:'';position:absolute;inset:14%;border-radius:50%;background:linear-gradient(#ffeb99,#ed9016) center/34% 34% no-repeat,radial-gradient(#251408 40%,#321b09f7 68%,#af6724);box-shadow:0 0 .7cqw #faac45}
+#bet{position:absolute;left:28.7%;top:84.45%;width:8%;height:4.3%;font:600 2.03cqw/2.42cqw Arial;text-align:center;color:#ffdd88;text-shadow:0 0 .35cqw #b25519;background:linear-gradient(90deg,transparent,#100d0b 16%,#100d0b 84%,transparent)}
+#count{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#ffe6ac;font:bold 1.45cqw system-ui;background:#1a1109;border:1px solid #b28648;border-radius:5px;padding:.2cqw .65cqw}
+dialog{background:linear-gradient(145deg,#2c2015,#110d09);color:#fff1d2;border:1px solid #c39354;border-radius:12px;padding:20px;max-width:min(420px,94vw);max-height:90dvh}dialog::backdrop{background:#000b}h2{font:25px Georgia;margin:0 0 8px;color:#ffcc7c}dialog p{margin:10px 0}article>p{margin:0 2% 12px;color:#c7b394;font-size:13px}
+body.full main{width:min(100vw,177.7777778dvh);position:fixed;inset:0;margin:auto;z-index:3}
+body.full article{width:100%;height:100dvh}body.full header,body.full footer,body.full article>p{display:none}
+#leave{display:none}body.full #leave{display:block;position:fixed;top:max(env(safe-area-inset-top),6px);right:max(env(safe-area-inset-right),6px);z-index:4;font-size:18px;padding:4px 11px;background:#100b08b0}
+@media(max-width:850px){body{font-size:13px}header,footer{padding:7px 2%}nav button,a{padding:7px 9px}}
+@media(max-width:550px){main button:after{inset:-1.6cqw}#minus:after,#plus:after{inset:-2.3cqw -1cqw}article>p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#factor{position:absolute;pointer-events:none;left:25.1%;top:30.6%;width:50%;height:32%;text-align:center;isolation:isolate;font:bold 13cqw/1.35 Georgia,'Times New Roman',serif;color:#fff4af;letter-spacing:-.45cqw;opacity:0}
+#factor::before,#factor::after{content:attr(data-value);position:absolute;inset:0}
+#factor::before{z-index:-1;background:radial-gradient(ellipse closest-side,#160800dd 10%,#2d1009aa 49%,transparent);-webkit-text-stroke:.9cqw #401802;text-shadow:0 .55cqw .1cqw #1c0801,0 .2cqw 1.5cqw #ff8e00}
+#factor::after{background:linear-gradient(174deg,#fffadb 21%,#ffe48a 35%,#df7811 47%,#fff5b0 48%,#ffb128 63%,#b14b06 72%,#fff4ad 80%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-stroke:.15cqw #fff1ad;filter:drop-shadow(0 .22cqw 0 #8e3702)}
+</style>
+<article><header><b>THE MINER · КАСКАДЫ 07.3</b><nav><button id="reset">Сброс</button><button id="full">На весь экран</button></nav></header>
+<main><img id="board" src="board.png" alt="THE MINER · 5 барабанов по 4 символа"><canvas width="1280" height="720"></canvas><canvas id="light" width="1280" height="720"></canvas>
+<button id="info" aria-label="Информация"></button><button id="minus" aria-label="Уменьшить ставку"></button><output id="bet" hidden>1.00</output><button id="plus" aria-label="Увеличить ставку"></button><button id="spin" aria-label="Запуск"></button><button id="turbo" aria-label="Турбо" aria-pressed="false"></button><button id="auto" aria-label="Автоповтор" aria-pressed="false"><span id="count" hidden></span></button><strong id="factor" hidden></strong></main>
+<footer><span id="status" role="status">Загрузка…</span><a download href="cascade.zip">Скачать демо</a></footer>
+<p>Spin — два каскада с Unique Wild и один без него. Множитель действует, пока золотой шахтёр участвует в выигрыше. Auto ×3 показывает все примеры. Демо без выплат.</p></p>
+</article><button id="leave" aria-label="Выйти из полноэкранного режима">×</button>
+<dialog id="help"><h2>Панель управления</h2><p>− и + меняют демонстрационную ставку. Spin запускает барабаны. Оживают только отмеченные ячейки. Три сундука — пример события для проверки графики.</p><p>Turbo ускоряет просмотр вдвое. Auto повторяет показ выбранное число раз. Автоповтор можно прервать кнопкой Spin или Auto.</p><p>Тест интерфейса без списаний, начислений и определения выигрыша.</p><form method="dialog"><button>Закрыть</button></form></dialog>
+<dialog id="repeat"><h2>Автоповтор</h2><p>Сколько раз показать анимации?</p><nav><button data-times="3">3</button><button data-times="5">5</button><button data-times="10">10</button><button id="cancel">Отмена</button></nav></dialog>
+<script>
+const $=s=>document.getElementById(s);
+const layout={info:[213,588,55,53],minus:[301,588,54,53],plus:[482,588,54,53],spin:[565,544,150,151],turbo:[739,588,125,53],auto:[894,588,130,53]};
+for(const [id,[x,y,w,h]] of Object.entries(layout))Object.assign($(id).style,{left:x/12.8+'%',top:y/7.2+'%',width:w/12.8+'%',height:h/7.2+'%'});
+const bets=[10,20,50,100,200,500,1000],g=document.querySelector('canvas').getContext('2d'),mask=new Image();
+mask.src='windows.png';
+const clips=['S01','S02','S03','S04','S05','S06','S07','S08','wild','scatter','unique'].map((file,id)=>{
+ const v=document.createElement('video');v.muted=true;v.playsInline=true;v.dataset.file=file+'.mp4';
+ return {v,id}
+});
+let index=3,turbo=false,active=false,auto=false,remaining=0,epoch=0,raf,ready=false,pending=false,failed=false,loaded=0;
+const say=msg=>$('status').textContent=msg;
+function update(){
+ $('bet').hidden=index===3;$('bet').textContent=(bets[index]/100).toFixed(2);
+ $('minus').disabled=active||index===0;$('plus').disabled=active||index===bets.length-1;
+ $('spin').classList.toggle('active',active);
+ if(!ready)showLoading();else $('spin').setAttribute('aria-label',active?'Остановить':'Запуск');
+ $('auto').disabled=!ready||(active&&!auto);
+ $('turbo').setAttribute('aria-pressed',String(turbo));$('auto').setAttribute('aria-pressed',String(auto));
+ $('count').hidden=!auto;$('count').textContent='× '+remaining;
+}
+const xs=[[250,400],[411,559],[570,716],[728,875],[886,1033]],ys=[[133,225],[236,328],[340,433],[444,538]];
+const posters=['S01','S02','S03','S04','S05','S06','S07','S08','wild','scatter','unique'].map(name=>{
+ const img=new Image();img.src=name+'.png';return img
+});
+const initial=[0,1,2,3,4,5,6,7,0,1,8,4,5,6,9,2,7,3,10,2];
+let round=0,grid=initial,strips=[],phase='idle',clock=0,watchdog;
+function symbol(ctx,img,c,row,offset=0){
+ const [x,x1]=xs[c],[y,y1]=ys[row],ratio=img.videoWidth?1.6:img.width/img.height;
+ const w=Math.max(x1-x+2,(y1-y+2)*ratio),h=w/ratio;
+ ctx.drawImage(img,(x+x1-w)/2,(y+y1-h)/2+offset,w,h)
+}
+// Use a frozen frame from the same decoder for the landing and the first video frame.
+function cacheStart(clip){
+ const {v}=clip;
+ if(clip.id<8||clip.start||v.seeking||v.readyState<2||v.currentTime>0.015)return;
+ const image=document.createElement('canvas');
+ image.width=v.videoWidth;image.height=v.videoHeight;
+ image.getContext('2d').drawImage(v,0,0);
+ clip.start=image
+}
+for(const clip of clips){
+ clip.v.addEventListener('loadeddata',()=>cacheStart(clip));
+ clip.v.addEventListener('seeked',()=>cacheStart(clip))
+}
+function buildStrip(c,target){
+ const steps=8+c,canvas=document.createElement('canvas');
+ canvas.width=156;canvas.height=420+104*steps;
+ const b=canvas.getContext('2d'),left=xs[c][0]-3;
+ b.fillStyle='#0c0a09';b.fillRect(0,0,156,canvas.height);
+ b.translate(-left,-126);b.imageSmoothingQuality='high';
+ for(let i=0;i<steps;i++){
+  const id=i<4?target[5*i+c]:(3*i+5*c+round)%8;
+  symbol(b,clips.find(c=>c.id===id)?.start||posters[id],c,i%4,416*Math.floor(i/4))
+ }
+ for(const [y,end] of ys){
+  const dst=y+104*steps;
+  b.drawImage($('board'),left,y,156,end-y,left,dst,156,end-y);
+  b.drawImage(g.canvas,left,y,156,end-y,left,dst,156,end-y)
+ }
+ return {canvas,steps,left}
+}
+function maskFrame(){
+ g.globalCompositeOperation='destination-in';g.drawImage(mask,224,114);g.globalCompositeOperation='source-over'
+}
+function drawMotion(ms){
+ g.clearRect(0,0,1280,720);
+ strips.forEach(({canvas,steps,left},c)=>{
+  const t=Math.max(0,ms-35*c),duration=1000+140*c;
+  // Integral of a trapezoidal speed curve, followed by a short settle.
+  const travel=steps*104,v=travel/(duration-190);
+  let y=travel;
+  if(t<140)y=v*t*t/280;
+  else if(t<duration-240)y=v*(t-70);
+  else if(t<duration)y-=v*(duration-t)**2/480;
+  else if(t<duration+100)y+=2*Math.sin(Math.PI*(t-duration)/100)**2;
+  g.drawImage(canvas,0,Math.round(travel-y),156,420,left,126,156,420)
+ });
+ maskFrame()
+}
+const light=$('light').getContext('2d');
+// Evaluate once on the complete group of winning cell lists before removal.
+function baseGameStep(board, winningLines) {
+  const uniqueWild = 10; // visual-06 symbol index
+  return winningLines.some(line => line.some(cell => board[cell] === uniqueWild)) ? 1 : 0;
+}
+const ladder=[1,2,3,5,10];
+// Scripted symbol feeds for review. Each column consumes new symbols bottom first.
+const demos=[
+ {board:[7,6,7,3,2, 5,10,5,1,4, 4,0,4,0,9, 1,3,2,6,0],
+  feed:[[1,2,6,3],[2,1],[3,0,6,4],[],[]]},
+ {board:[0,1,2,3,9, 1,3,4,0,5, 6,2,9,5,0, 7,8,7,4,1],
+  feed:[[9],[0],[5],[],[]]},
+ {board:[2,1,4,3,7, 0,10,5,1,4, 4,6,2,0,9, 1,3,0,7,2],feed:[[],[],[],[],[]]}
+];
+const paths=[[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[10,6,12,18,14]];
+function matches(board){
+ const lines=[];
+ for(const path of paths){
+  const first=path.find(i=>![8,10].includes(board[i]));
+  if(first===undefined||board[first]===9)continue;
+  const cells=[];
+  for(const i of path){
+   if(![8,10,board[first]].includes(board[i]))break;
+   cells.push(i)
+  }
+  if(cells.length>=3)lines.push(cells)
+ }
+ return lines
+}
+function refill(board,cells,feed,locked){
+ const next=board.slice(),moves=[];
+ for(let c=0;c<5;c++){
+  const slots=[15,10,5,0].map(i=>i+c).filter(i=>!locked.includes(i));
+  const kept=slots.filter(i=>!cells.includes(i));
+  for(const [k,to] of slots.entries()){
+   const from=kept[k]??c-5*(k-kept.length+1);
+   const id=from>=0?board[from]:feed[c].shift();
+   if(id===undefined)throw Error('Missing demo symbol');
+   next[to]=id;moves.push({from,to,id})
+  }
+ }
+ return {next,moves}
+}
+let feed,level=0,cascade=0,example,playing=[],lines;
+let locked=[],expired=[];
+let flash;
+function showFactors(){
+ const tag=$('factor');
+ if(flash){flash.cancel();flash=null}
+ tag.hidden=true;
+ if(!locked.length)return;
+ tag.textContent=tag.dataset.value='×'+ladder[level];
+ tag.hidden=false;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const frames=[[0,0,1.42],[.16,1,.96],[.25,1,1],[.55,1,1],[1,0,1.06]].map(([offset,opacity,k])=>({
+  offset,opacity,transform:'scale('+(reduced?1:k)+')',easing:'ease-out'
+ }));
+ const effect=tag.animate(frames,{duration:turbo?800:1200});
+ flash=effect;
+ effect.onfinish=()=>{if(flash===effect){tag.hidden=true;flash=null}}
+}
+function clearChain(){
+ locked=[];expired=[];level=0;showFactors()
+}
+function selectCells(board){
+ lines=matches(board);
+ const scatter=board.flatMap((id,i)=>id===9?[i]:[]);
+ const cells=lines.length?[...new Set(lines.flat())]:scatter.length>=3?scatter:[];
+ example={cells,name:cells.length?'Scatter · три сундука':'Без комбинации'};
+ prepare(board,cells)
+}
+function resolve(n){
+ const participants=[...new Set(lines.flat())].filter(i=>grid[i]===10);
+ expired=locked.filter(i=>!participants.includes(i));
+ const continues=locked.some(i=>participants.includes(i));
+ level=Math.min(ladder.length-1,(continues?level:0)+baseGameStep(grid,lines));
+ locked=participants;showFactors();
+ if(lines.length){
+  cascade++;
+  example.name='Каскад '+cascade+' · '+(lines.length===2?'две линии':'одна линия')+
+    (locked.length?' · Unique Wild':expired.length?' · серия Unique Wild завершена':'')
+ }else if(!example.cells.length&&cascade)example.name='Цепочка завершена';
+ animate(n)
+}
+function paint(board){
+ g.clearRect(0,0,1280,720);
+ board.forEach((id,i)=>symbol(g,posters[id],i%5,Math.floor(i/5)));
+ maskFrame()
+}
+function drop(n){
+ clearTimeout(watchdog);
+ if(!lines.length){finishRound();return}
+ phase='drop';say('Заполнение · каскад '+cascade);
+ const {next,moves}=refill(grid,[...example.cells,...expired],feed,locked);
+ const last=document.createElement('canvas');
+ last.width=1280;last.height=720;last.getContext('2d').drawImage(g.canvas,0,0);
+ grid=next;
+ const fixed=locked;
+ let prev=performance.now(),time=0;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function fall(now){
+  if(n!==epoch)return;
+  time+=Math.max(0,now-prev)*(turbo?2:1);prev=now;
+  if(reduce)time=820;
+  g.clearRect(0,0,1280,720);g.fillStyle='#100d0b';g.fillRect(244,126,798,420);
+  for(const {from,to,id} of moves){
+   const c=to%5,r=Math.floor(to/5),s=Math.floor(from/5);
+   const elapsed=Math.max(0,time-100-32*c);
+   const duration=280+60*(r-s);
+   const p=Math.min(1,elapsed/duration);
+   const bounce=p===1&&from!==to?3*Math.sin(Math.PI*Math.min(1,(elapsed-duration)/110)):0;
+   const shift=((s<0?179+104*s:(ys[s][0]+ys[s][1])/2)-(ys[r][0]+ys[r][1])/2)*(1-p*p);
+   symbol(g,posters[id],c,r,Math.round(shift+bounce))
+  }
+  // The retired miner fades once, without replaying his win video.
+  for(const i of expired){
+   const [x,x1]=xs[i%5],[y,y1]=ys[Math.floor(i/5)];
+   g.globalAlpha=Math.max(0,1-time/180);
+   g.drawImage(last,x,y,x1-x,y1-y,x,y,x1-x,y1-y);g.globalAlpha=1
+  }
+  for(const i of fixed){
+   const c=i%5,r=Math.floor(i/5),[x,x1]=xs[c],[y,y1]=ys[r];
+   symbol(g,posters[10],c,r);
+   g.globalAlpha=Math.max(0,1-time/320);
+   g.drawImage(last,x,y,x1-x,y1-y,x,y,x1-x,y1-y);
+   g.globalAlpha=1
+  }
+  maskFrame();
+  if(time<200)light.canvas.style.opacity=1-time/200;
+  else light.clearRect(0,0,1280,720);
+  if(time<820){raf=requestAnimationFrame(fall);return}
+  light.canvas.style.opacity=1;selectCells(grid);resolve(n)
+ }
+ raf=requestAnimationFrame(fall)
+}
+function prepare(target,cells){
+ playing=[...new Set(cells.map(i=>target[i]))].map(id=>{
+  const clip=clips[id],v=clip.v;
+  if(!v.src||v.error){v.preload='auto';v.src=v.dataset.file}
+  else if(v.currentTime>0||v.ended)v.currentTime=0;
+  clip.fall=0;clip.cells=cells.filter(i=>target[i]===id);
+  return clip
+ })
+}
+function highlight(time){
+ const ctx=light,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ ctx.clearRect(0,0,1280,720);
+ const ease=t=>Math.max(0,Math.min(1,t));
+ const fade=reduce?1:ease(time/.22);
+ for(let i=0;i<20;i++){
+  const [x,x1]=xs[i%5],[y,y1]=ys[Math.floor(i/5)],w=x1-x,h=y1-y;
+  const j=example.cells.indexOf(i);
+  if(j<0){
+   ctx.fillStyle='rgba(6,4,3,'+(fade*(grid[i]>=8?.1:.34))+')';
+   ctx.fillRect(x,y,w,h);continue
+  }
+  const t=reduce?2:time-j*.115;
+  if(t<=0)continue;
+  const strength=ease(t/.18),pulse=reduce?0:Math.sin(Math.PI*ease(t/.94))**2;
+  ctx.save();
+  ctx.globalAlpha=strength;
+  ctx.translate(x,y);
+  ctx.beginPath();
+  ctx.moveTo(12,2);ctx.lineTo(w-12,2);ctx.lineTo(w-2,12);ctx.lineTo(w-2,h-12);
+  ctx.lineTo(w-12,h-2);ctx.lineTo(12,h-2);ctx.lineTo(2,h-12);ctx.lineTo(2,12);ctx.closePath();
+  const rim=ctx.createLinearGradient(0,0,w,h);
+  for(const [at,color] of [[0,'#ffb438'],[.22,'#fffada'],[.44,'#ed8622'],[.7,'#fff5b1'],[1,'#ffab22']])rim.addColorStop(at,color);
+  ctx.strokeStyle=rim;ctx.shadowColor='#ff8900';ctx.shadowBlur=10+6*pulse;
+  ctx.lineWidth=3+pulse;ctx.stroke();ctx.stroke();
+  ctx.shadowBlur=0;ctx.clip();ctx.globalCompositeOperation='screen';
+  const glow=ctx.createRadialGradient(w/2,h/2,20,w/2,h/2,80);
+  glow.addColorStop(0,'rgba(255,172,46,0)');glow.addColorStop(1,'rgba(255,135,12,.38)');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+  if(pulse>0){
+   const a=(w+100)*t/.94-50;
+   const sheen=ctx.createLinearGradient(a-35,0,a+35,20);
+   sheen.addColorStop(0,'#fff1bf00');sheen.addColorStop(.5,'#fff1bf55');sheen.addColorStop(1,'#fff1bf00');
+   ctx.fillStyle=sheen;ctx.fillRect(0,0,w,h)
+  }
+  ctx.restore()
+ }
+ ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,224,114);ctx.globalCompositeOperation='source-over'
+}
+function stop(msg){
+ clearChain();
+ pending=false;
+ if(msg!=="Показ завершён")light.clearRect(0,0,1280,720);
+ epoch++;cancelAnimationFrame(raf);clearTimeout(watchdog);
+ if(phase==='moving')drawMotion(1800);else if(phase==='drop'||(phase==='clips'&&lines.length))paint(grid);
+ light.canvas.style.opacity=1;
+ strips=[];phase='idle';active=auto=false;remaining=0;
+ for(const {v} of clips)v.pause()
+ update();say(msg)
+}
+// Exclude the baked-in metal border from the square source and keep its aspect ratio.
+function regularFrame(clip){
+ const {v,id}=clip;
+ if(!clip.frame){
+  clip.frame=document.createElement('canvas');
+  clip.frame.width=450;clip.frame.height=282
+ }
+ const ctx=clip.frame.getContext('2d'),size=v.videoWidth;
+ const span=[.955,.97,1.008,1.004,1.011,1.014,1.024,1.014][id];
+ const w=450/span,inner=.90*w;
+ ctx.fillStyle='#0c0a09';ctx.fillRect(0,0,450,282);
+ ctx.drawImage(v,size*.05,size*.20,size*.90,size*.60,(450-inner)/2,(282-w*.60)/2,inner,w*.60);
+ for(const side of [1,-1]){
+  ctx.save();
+  if(side<0){ctx.translate(450,0);ctx.scale(-1,1)}
+  const x=(450-inner)/2,fade=ctx.createLinearGradient(x,0,x+16,0);
+  fade.addColorStop(0,'#0c0a09');fade.addColorStop(1,'#0c0a0900');
+  ctx.fillStyle=fade;ctx.fillRect(0,0,x+16,282);ctx.restore()
+ }
+ return clip.frame
+}
+function crumble(img,x,y,w,h,t){
+ g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
+ g.fillStyle='#100d0b';g.fillRect(x,y,w,h);
+ if(t<1){
+  const point=(a,b)=>[a*w/7+(a>0&&a<7?5*Math.sin(13*a+9*b):0),b*h/5+(b>0&&b<5?5*Math.cos(a*4+b*3):0)];
+  for(let a=0;a<7;a++)for(let b=0;b<5;b++){
+   const k=a*17+b*3,u=Math.max(0,(t-.12*(1+Math.sin(k)))/.76);
+   const cx=(a+.5)*w/7,cy=(b+.5)*h/5;
+   g.save();g.globalAlpha=Math.max(0,1-u*u);
+   g.translate(x+cx+u*12*Math.sin(k),y+cy+130*u*u-u*(22+19*Math.cos(k)));
+   g.rotate(u*Math.sin(3*k)*1.6);g.translate(-cx,-cy);
+   g.beginPath();g.moveTo(...point(a,b));g.lineTo(...point(a+1,b));g.lineTo(...point(a+1,b+1));g.lineTo(...point(a,b+1));g.closePath();g.clip();
+   g.drawImage(img,0,0,w,h);g.restore()
+  }
+ }
+ g.restore()
+}
+function finishRound(){
+ clearTimeout(watchdog);
+ if(--remaining>0)run();else {stop('Показ завершён');say(cascade?'Каскадов — '+cascade+' · серия завершена':example.name)}
+}
+async function animate(n){
+ phase='clips';say(example.name);
+ if(!playing.length){
+  watchdog=setTimeout(()=>{if(n===epoch)finishRound()},turbo?350:700);return
+ }
+ watchdog=setTimeout(()=>{if(n===epoch)stop('Видео недоступно. Повторите запуск.')},15000);
+ try{
+  const landing=document.createElement('canvas');
+  landing.width=834;landing.height=450;
+  landing.getContext('2d').drawImage(g.canvas,-224,-114);
+  await Promise.all(playing.map(({v})=>{v.playbackRate=turbo?2:1;return v.play()}));
+  let elapsed=0,prev=performance.now();
+  function frame(now){
+   if(n!==epoch)return;
+   const dt=Math.max(0,now-prev)*(turbo?2:1)/1000;
+   prev=now;elapsed+=dt;
+   for(const clip of playing){
+    const {v,id,cells}=clip;
+    if(v.seeking||v.readyState<2||v.currentTime<1/30)continue;
+    const img=id<8?regularFrame(clip):v;
+    if(id<8&&v.ended)clip.fall=Math.min(1,clip.fall+dt/.48);
+    for(const i of cells){
+     const c=i%5,row=Math.floor(i/5),[x,end]=xs[c],[y,bottom]=ys[row],w=end-x,h=bottom-y;
+     if(clip.fall){crumble(img,x,y,w,h,clip.fall);continue}
+     const t=Math.min(1,(v.currentTime-1/30)/.12);
+     if(t<1)g.drawImage(landing,x-224,y-114,w,h,x,y,w,h);
+     g.globalAlpha=t*t*(3-2*t);symbol(g,img,c,row);g.globalAlpha=1
+    }
+   }
+   highlight(elapsed);maskFrame();
+   if(playing.every(({v,id,fall})=>v.ended&&(id>=8||fall===1)))drop(n);
+   else raf=requestAnimationFrame(frame)
+  }
+  if(n===epoch)raf=requestAnimationFrame(frame)
+ }catch{if(n===epoch)stop('Видео недоступно. Повторите запуск.')}
+}
+function run(){
+ const n=++epoch;active=true;phase='moving';clock=0;round++;
+ update();say(auto?'Осталось показов — '+remaining:'Барабаны вращаются');
+ light.clearRect(0,0,1280,720);
+ const demo=demos[(round-1)%demos.length],target=demo.board.slice();
+ feed=demo.feed.map(col=>col.slice());clearChain();cascade=0;selectCells(target);
+ strips=xs.map((_,c)=>buildStrip(c,target));grid=target;
+ let prev=performance.now();
+ function move(now){
+  if(n!==epoch)return;
+  clock+=Math.max(0,now-prev)*(turbo?2:1);prev=now;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)clock=1800;
+  drawMotion(clock);
+  if(clock<1800)raf=requestAnimationFrame(move);
+  else{strips=[];resolve(n)}
+ }
+ raf=requestAnimationFrame(move)
+}
+function spin(){
+ if(!ready){
+  pending=!pending;
+  if(failed)loadScene();else showLoading();
+  return
+ }
+ if(active||pending)stop('Остановлено');else{remaining=1;run()}}
+$('spin').onclick=spin;
+for(const [id,d] of [['plus',1],['minus',-1]])$(id).onclick=()=>{index+=d;update();say('Демо-ставка '+$('bet').textContent)};
+$('turbo').onclick=()=>{turbo=!turbo;clips.forEach(({v})=>v.playbackRate=turbo?2:1);update();say(turbo?'Turbo ×2':'Обычная скорость')};
+$('auto').onclick=()=>auto?stop('Автоповтор остановлен'):$('repeat').showModal();
+$('cancel').onclick=()=>$('repeat').close();
+document.querySelectorAll('[data-times]').forEach(b=>b.onclick=()=>{$('repeat').close();auto=true;remaining=Number(b.dataset.times);run()});
+$('info').onclick=()=>{if(active||pending)stop('Остановлено');$('help').showModal()};
+$('reset').onclick=()=>{index=3;turbo=false;stop('Исходные значения');round=0;grid=initial;cascade=0;g.clearRect(0,0,1280,720)};
+$('full').onclick=()=>document.body.classList.add('full');
+$('leave').onclick=()=>document.body.classList.remove('full');
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(active||pending))stop('Показ остановлен')});
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;
+ if(e.key==='Escape'){if(active||pending)stop('Остановлено');else $('leave').click()}
+ if(e.code==='Space'&&!e.repeat&&e.target===document.body){e.preventDefault();spin()}
+});
+const sceneImages=[$('board'),mask,...posters];
+function showLoading(){
+ $('spin').textContent=failed?'↻':pending?'×':loaded+'/'+sceneImages.length;
+ $('spin').setAttribute('aria-label',failed?'Повторить загрузку':pending?'Отменить запуск':'Запустить после загрузки');
+ say(failed?'Ошибка загрузки. Нажмите Spin для повтора.':pending?'Spin принят · повторное нажатие отменит запуск':'Загрузка · можно нажать Spin');
+}
+async function loadScene(){
+ failed=false;loaded=0;showLoading();
+ const results=await Promise.all(sceneImages.map(async img=>{
+  for(let attempt=0;attempt<2;attempt++){
+   if(img.complete&&!img.naturalWidth||attempt)img.src=img.src;
+   try{await img.decode()}catch{}
+   if(img.naturalWidth){
+    loaded++;showLoading();return true
+   }
+  }
+  return false
+ }));
+ if(results.includes(false)){failed=true;pending=false;showLoading();return}
+ ready=true;$('spin').textContent='';update();
+ 
+ const start=pending;pending=false;
+ if(start&&!document.hidden)spin();else say('Демо · Нажмите Spin')
+}
+loadScene();
+update();
+if(location.protocol==='file:')document.querySelector('a').remove();
+</script></html>

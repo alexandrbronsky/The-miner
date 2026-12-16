@@ -2,7 +2,9 @@
 Updated 2026-12-16. Start every new chat here.
 
 ## Visual quality checkpoint
-01 approved with the original title. See assets/visual-01 and APPROVED.md. The main screen is a static reference. 02 approved. The independent 5×4 frame is in assets/visual-02. 03 approved. Static S01–S08 textures are in assets/visual-03. 04 approved. Special symbol clips and the placement viewer are in assets/visual-04. 05 approved. The control panel preview is in assets/visual-05. 06 approved. Reel motion and the corrected clip handoff are in assets/visual-06. Next review win highlights (07). Game integration 018.1 remains open.
+01 approved with the original title. See assets/visual-01 and APPROVED.md. The main screen is a static reference. 02 approved. The independent 5×4 frame is in assets/visual-02. 03 approved. Static S01–S08 textures are in assets/visual-03. 04 approved. Special symbol clips and the placement viewer are in assets/visual-04. 05 approved. The control panel preview is in assets/visual-05. 06 approved. Reel motion and the corrected clip handoff are in assets/visual-06. Stages 07–07.3 approved together in assets/visual-07. Game integration 018.1 remains open.
+
+Base game rule 07.1 confirmed in DECISIONS.md. Count Unique Wild participation once per winning cascade. 07.3 keeps consecutive participation and shows a fading multiplier centered over the reels. Next review integration with the existing bonus transition. The scripted examples do not define payout math.
 
 ## Current stage: 018.1 — unified visual demonstration
 Status: open, not approved. Owner authorized project management documentation, not new game changes. Use exact approved assets in GitHub; do not depend on old chat attachments. A prior 018.1 demo and preview were listed in ChatGPT Library but byte access failed; neither is present in the baseline repository. Rebuild only from verified originals if necessary, with no redesign.

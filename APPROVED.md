@@ -30,3 +30,6 @@ Owner approved the [control panel](assets/visual-05/README.md) and authorized me
 
 ## Visual quality 06
 Owner verified the flicker fix and approved [reel motion](assets/visual-06/README.md) for main. Chromium passed at 390×844, 844×390 and 1280×720. The landing matched the first displayed clip frame in three consecutive Turbo repeats.
+
+## Visual quality 07–07.3
+Owner approved the [consolidated cascade build](assets/visual-07/index.html) and merge to main. The [downloadable demo](assets/visual-07/cascade.zip) includes the same game and media. Chromium checks covered Spin, Auto, Turbo, consecutive Unique Wild participation, multiplier fade, reset and drop interruption. Production math and integration 018.1 remain open.
